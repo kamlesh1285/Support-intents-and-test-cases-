@@ -1,0 +1,8 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input (input/practice-data.csv),valid (0 errors),valid (0 errors),PASS,evidence/validation_log.txt (T01)
+T02,Missing or empty input (tests/fixtures/empty.csv),rejected (empty file),empty file,PASS,evidence/validation_log.txt (T02)
+T03,Constraint violation (tests/fixtures/abstain_as_answer.csv),"rejected (expected action 'abstain', got 'answer')","row 2: intent 'unknown request' expected action 'abstain', got 'answer'",PASS,evidence/validation_log.txt (T03)
+T04,Blank value (tests/fixtures/blank_value.csv),rejected (blank value),row 2: blank value in 'question',PASS,evidence/validation_log.txt (T04)
+T05,Duplicate case_id (tests/fixtures/duplicate_id.csv),rejected (duplicate case_id),row 3: duplicate case_id 'CASE-0001',PASS,evidence/validation_log.txt (T05)
+T06,JSON matches CSV (input/mock-input.json vs input/practice-data.csv),exact match (24 records),exact match (24 records),PASS,evidence/validation_log.txt (T06)
+T07,Matrix covers every record (output/intent_matrix.csv),24/24 records covered exactly once,24/24 records covered exactly once,PASS,evidence/validation_log.txt (T07)

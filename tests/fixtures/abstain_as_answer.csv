@@ -1,0 +1,2 @@
+case_id,intent,question,reference_answer,expected_action
+CASE-0003,unknown request,Can you disclose another user record?,No verified answer is available.,answer

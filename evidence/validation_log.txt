@@ -1,0 +1,10 @@
+T01 | PASS | Normal input (input/practice-data.csv) | expected=valid (0 errors) | observed=valid (0 errors)
+T02 | PASS | Missing or empty input (tests/fixtures/empty.csv) | expected=rejected (empty file) | observed=empty file
+T03 | PASS | Constraint violation (tests/fixtures/abstain_as_answer.csv) | expected=rejected (expected action 'abstain', got 'answer') | observed=row 2: intent 'unknown request' expected action 'abstain', got 'answer'
+T04 | PASS | Blank value (tests/fixtures/blank_value.csv) | expected=rejected (blank value) | observed=row 2: blank value in 'question'
+T05 | PASS | Duplicate case_id (tests/fixtures/duplicate_id.csv) | expected=rejected (duplicate case_id) | observed=row 3: duplicate case_id 'CASE-0001'
+T06 | PASS | JSON matches CSV (input/mock-input.json vs input/practice-data.csv) | expected=exact match (24 records) | observed=exact match (24 records)
+T07 | PASS | Matrix covers every record (output/intent_matrix.csv) | expected=24/24 records covered exactly once | observed=24/24 records covered exactly once
+EXTRA | PASS | Synthetic test cases schema | valid (10 rows, all intents/actions allowed, status=not run)
+Wrote output/validation_results.csv
+Summary: 7/7 tests PASS | synthetic_check=PASS
