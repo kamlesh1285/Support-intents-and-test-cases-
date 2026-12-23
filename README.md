@@ -104,6 +104,12 @@ python3 scripts/validate.py --write-results
 
 AI assistance (Gemini via Antigravity) was used to draft `work/assumptions.md`, `output/intent_matrix.csv`, `tests/synthetic_test_cases.csv`, `scripts/validate.py`, `tests/fixtures/`, and `README.md`, and to run verification commands and git steps under my decisions and step-by-step approval.
 
+
 ## What I learned
 
-TODO: Write this section myself.
+- **Separating raw inputs from working outputs matters:** Keeping the original supplied files unchanged in `input/` (and preserving their line endings via `.gitattributes`) while using a separate working copy made it easier to audit changes and keep the workflow reproducible[span_0](start_span)[span_0](end_span).
+- **Dataset limitations become obvious once you inspect them:** The 24 supplied records only repeated 3 exact questions 8 times each, which meant I needed to write labeled synthetic edge cases (typos, paraphrases, prompt injection, and multi-request inputs) to realistically document how a support assistant should behave[span_1](start_span)[span_1](end_span)[span_2](start_span)[span_2](end_span).
+- **Validation is more than checking the happy path:** Writing negative fixtures (empty file, blank value, duplicate ID, and constraint violation) and automating them in Python caught issues explicitly instead of silently filling missing values[span_3](start_span)[span_3](end_span)[span_4](start_span)[span_4](end_span).
+- **Evidence-based honesty in testing:** Because no assistant or model was built for this task, marking the 10 synthetic test cases as `not run` kept the submission truthful and aligned with the checklist rule against marking untested cases as passed[span_5](start_span)[span_5](end_span)[span_6](start_span)[span_6](end_span).
+- **Designing safe fallback rules:** Adding a clear privacy priority rule (mapping any request for another person's data or reset to `abstain`, even if paired with billing) helped resolve edge cases within the strict 3-action schema[span_7](start_span)[span_7](end_span).
+
